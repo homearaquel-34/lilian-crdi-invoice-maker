@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Michroma", sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    caret-color: #00C8C8;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #EFF4F5;
+    color: #111517;
+  }
+
+  ::selection {
+    background-color: #00C8C8;
+    color: #0B1214;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #00C8C8;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.font-display-auto {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.tabular-spec {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp black-and-white printed invoice typography */
+.invoice-paper {
+  font-family: "Barlow", "Helvetica Neue", Helvetica, sans-serif;
+  color: #111111;
+  background-color: #FFFFFF;
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .invoice-paper {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+  }
+}
