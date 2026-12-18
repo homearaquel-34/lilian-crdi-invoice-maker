@@ -93,10 +93,25 @@ export function App() {
     if (!sheetRef.current) return;
     setExportingPng(true);
     try {
-      const dataUrl = await toPng(sheetRef.current, {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const node = sheetRef.current;
+      const exportWidth = Math.ceil(node.offsetWidth);
+      const exportHeight = Math.ceil(node.offsetHeight);
+
+      const dataUrl = await toPng(node, {
         cacheBust: true,
         pixelRatio: 2,
+        skipFonts: true,
         backgroundColor: '#FFFFFF',
+        width: exportWidth,
+        height: exportHeight,
+        style: {
+          margin: '0',
+          boxShadow: 'none',
+          transform: 'none',
+        },
       });
       const link = document.createElement('a');
       link.download = `Service-Invoice-${invoice.invoiceNo || 'draft'}.png`;

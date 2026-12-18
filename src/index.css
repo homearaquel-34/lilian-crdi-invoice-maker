@@ -45,9 +45,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp black-and-white printed invoice typography */
+/* Crisp black-and-white printed invoice typography (identical in browser, print, and PNG export) */
 .invoice-paper {
-  font-family: "Barlow", "Helvetica Neue", Helvetica, sans-serif;
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, system-ui, sans-serif;
   color: #111111;
   background-color: #FFFFFF;
 }
